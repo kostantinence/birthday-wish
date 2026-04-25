@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>З Днем Народження!</title>
+    <style>
+        @import url("https://googleapis.com");
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        .scene {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px 120px 20px; /* отступ снизу для контроллера */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .pudgy {
+            width: 160px; /* начальный размер */
+            transition: width 0.1s ease-out;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+            margin-bottom: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-family: "Cinzel", serif;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffeb3b, #ff5722, #e91e63, #2196f3, #ffeb3b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 4s linear infinite;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.4;
+            margin: 8px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-style: italic;
+            opacity: 0.8;
+            color: #ffeb3b;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        @keyframes gradientText {
+            to { background-position: 200% center; }
+        }
+
+        @media (max-width: 480px) {
+            p { font-size: 1rem; }
+            .container { padding: 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="scene">
+    <img id="pudgy" class="pudgy" src="https://assets.codepen.io/11990995/Happy-Good-Day-Sticker-by-Pudgy-Penguins.gif" alt="Pudgy Penguin" />
+    
+    <div class="container">
+        <h1>З Днем Народження, Назаре!!!</h1>
+        <p>🎁 Мій племінник дорогенький, 🌸</p>
+        <p>🥰 Будь завжди ти веселенький. 🎂🎁</p>
+        <p>🎁 Будь чарівним, будь щасливим, ✨</p> 
+        <p>❤️ Також – добрим і кмітливим. ❤️</p>
+        <p>🌈 Хай життя буде цікавим, 🌟</p> 
+        <p>🌟 Неймовірним та яскравим. ✨</p>
+        <p>🎂 Хай збуваються надії, 🌈</p>
+        <p>🎉 Хай здійсняться твої мрії! 🎉🥰</p>
+         <p>🎉З Повагою Дідусь Вася, Бабуся Рая,🌸</p>
+         <p>🌈та дядько Костя.🎉</p>
+        
+        <div id="message">🐧 26.04.2026р 🐧</div>
+    </div>
+</div>
+
+<div class="controls">
+    <input id="sizeRange" type="range" min="60" max="320" value="160" />
+</div>
+
+<script>
+    const slider = document.getElementById("sizeRange");
+    const pudgy = document.getElementById("pudgy");
+    const message = document.getElementById("message");
+
+    slider.addEventListener("input", () => {
+        let size = slider.value;
+        size = Math.max(60, Math.min(320, size));
+        pudgy.style.width = size + "px";
+
+        // Обновляем текст статуса
+        if (size <= 100) {
+            message.textContent = "🐣26.04.2026р 🐣";
+        } else if (size >= 280) {
+            message.textContent = "👑🐧26.04.2026р 🐧👑";
+        } else {
+            message.textContent = "🐧26.04.2026р 🐧";
+        }
+
+        // Логика смены цвета фона
+        let percent = (size - 60) / (320 - 60);
+        let hue = 200 + percent * 120;
+        document.body.style.background = `linear-gradient(120deg,
+            hsl(${hue}, 40%, 15%),
+            hsl(${hue + 30}, 60%, 25%),
+            hsl(${hue + 60}, 80%, 40%)
+        )`;
+    });
+
+</script>
+
+</body>
+</html>
